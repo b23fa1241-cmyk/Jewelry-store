@@ -34,6 +34,7 @@ Deno.serve(async (req) => {
     if (orderErr || !order) return json({ error: "order not found", detail: orderErr?.message }, 400)
     if (!user || user.id !== order.user_id) return json({ error: "forbidden" }, 403)
     if (order.status === "paid" || order.fulfilled_at) return json({ error: "order already paid" }, 400)
+    if (order.status === "cancelled") return json({ error: "order cancelled" }, 400)
 
     const amount = Math.round(Number(order.total))
 
