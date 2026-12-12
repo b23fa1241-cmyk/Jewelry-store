@@ -57,7 +57,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Бөгж, зүүлт, ээмэг, бугуйвч тус бүрээс 1 */}
         <div className="grid grid-cols-2 gap-3 pb-6 md:pb-8">
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className={i % 2 === 1 ? 'translate-y-5 md:translate-y-8' : ''}>

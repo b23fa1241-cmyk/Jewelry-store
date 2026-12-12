@@ -52,7 +52,7 @@ export function CartProvider({ children }) {
   const total = useMemo(() => rows.reduce((s, r) => s + unit(r) * r.quantity, 0), [rows])
 
   return (
-    <CartContext.Provider value={{ rows, loading, count, total, unit, addProduct, addSet, setQty, remove }}>
+    <CartContext.Provider value={{ rows, loading, count, total, unit, addProduct, addSet, setQty, remove, reload: load }}>
       {children}
     </CartContext.Provider>
   )
