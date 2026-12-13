@@ -41,9 +41,9 @@ export default function Home() {
   if (session) return <Navigate to="/products" replace />
 
   return (
-    <div className="pb-4">
-      {/* Hero */}
-      <section className="grid items-center gap-10 md:grid-cols-[1.1fr_1fr]">
+    <div className="flex min-h-[calc(100vh-9rem)] items-center justify-center pb-4">
+      {/* Hero: дэлгэцийн голд байрлана */}
+      <section className="mx-auto grid w-full max-w-5xl items-center gap-10 md:grid-cols-[1.1fr_1fr]">
         <div>
           <h1 className="mb-5 font-serif text-4xl font-bold leading-[1.15] md:text-6xl">
             Юу сонгохоо мэдэхгүй байна уу?
@@ -57,7 +57,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 pb-6 md:pb-8">
+        <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-3 pb-6 md:pb-8">
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className={i % 2 === 1 ? 'translate-y-5 md:translate-y-8' : ''}>
               <Arch product={hero[i]} className="h-36 md:h-48" />

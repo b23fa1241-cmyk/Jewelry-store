@@ -1,4 +1,4 @@
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 
@@ -6,7 +6,6 @@ export default function Navbar() {
   const { session, isAdmin, signOut } = useAuth()
   const { count } = useCart()
   const nav = useNavigate()
-  const isHome = useLocation().pathname === '/'
   const link = ({ isActive }) => `py-1 ${isActive ? 'text-gold font-medium' : 'hover:text-gold'}`
   return (
     <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/90 backdrop-blur">
@@ -14,7 +13,7 @@ export default function Navbar() {
         <Link to="/" className="font-serif text-xl font-bold tracking-wide">Lumière</Link>
 
         {/* Утсан дээр тусдаа мөрөнд хэвтээ гүйлгэгдэнэ, компьютер дээр лого хажууд */}
-        {!isHome && (
+        {(
           <nav className="order-last flex w-full gap-5 overflow-x-auto whitespace-nowrap pt-1 md:order-0 md:w-auto md:overflow-visible md:pt-0">
             <NavLink to="/products" className={link}>Бүтээгдэхүүн</NavLink>
             <NavLink to="/quiz" className={link}>Тест</NavLink>
