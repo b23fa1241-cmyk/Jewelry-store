@@ -21,6 +21,7 @@ export default function Navbar() {
             <NavLink to="/builder" className={link}>Хослол бүтээх</NavLink>
             {session && <NavLink to="/my-sets" className={link}>Миний хослол</NavLink>}
             {session && <NavLink to="/cart" className={link}>Сагс{count > 0 && ` (${count})`}</NavLink>}
+            {session && <NavLink to="/profile" className={link}>Профайл</NavLink>}
             {isAdmin && <NavLink to="/admin" className={link}>Админ</NavLink>}
           </nav>
         )}

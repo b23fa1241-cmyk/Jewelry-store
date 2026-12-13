@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 
 const AuthContext = createContext(null)
@@ -6,7 +6,7 @@ export const useAuth = () => useContext(AuthContext)
 
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
-  const [role, setRole] = useState(null)
+  const [profile, setProfile] = useState(null)   // { role, last_name, first_name, phone }
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -15,17 +15,25 @@ export function AuthProvider({ children }) {
     return () => sub.subscription.unsubscribe()
   }, [])
 
-  // session солигдох бүрт profiles хүснэгтээс role-г уншина
+  const loadProfile = useCallback(async (uid) => {
+    const { data } = await supabase.from('profiles').select('role, last_name, first_name, phone').eq('id', uid).single()
+    setProfile(data ?? { role: 'user' })
+    setLoading(false)
+  }, [])
+
+  // session солигдох бүрт profiles хүснэгтээс хэрэглэгчийн мэдээллийг уншина
   useEffect(() => {
-    if (!session) { setRole(null); return }
-    supabase.from('profiles').select('role').eq('id', session.user.id).single()
-      .then(({ data }) => { setRole(data?.role ?? 'user'); setLoading(false) })
-  }, [session])
+    if (!session) { setProfile(null); return }
+    loadProfile(session.user.id)
+  }, [session, loadProfile])
 
   const value = {
-    session, user: session?.user, loading, isAdmin: role === 'admin',
+    session, user: session?.user, loading, profile,
+    isAdmin: profile?.role === 'admin',
+    refreshProfile: () => (session ? loadProfile(session.user.id) : null),
     signIn: (email, password) => supabase.auth.signInWithPassword({ email, password }),
-    signUp: (email, password, full_name) => supabase.auth.signUp({ email, password, options: { data: { full_name } } }),
+    // meta = { last_name, first_name, phone } -> trigger profiles руу хадгална
+    signUp: (email, password, meta) => supabase.auth.signUp({ email, password, options: { data: meta } }),
     signOut: () => supabase.auth.signOut(),
     resetPassword: (email) => supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/update-password' }),
     updatePassword: (password) => supabase.auth.updateUser({ password }),
