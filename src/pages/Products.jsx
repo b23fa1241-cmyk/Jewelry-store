@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useProducts, useCategories } from '../hooks/useProducts'
 import { useBuilder } from '../context/BuilderContext'
 import { useToast } from '../components/Toast'
@@ -6,7 +7,8 @@ import ProductCard from '../components/ProductCard'
 
 const PAGE_SIZE = 8
 export default function Products() {
-  const [f, setF] = useState({ search: '', category: '', sort: 'new', maxPrice: '' })
+  const [params] = useSearchParams()  // нүүр хуудасны ангиллын хавтангаас ирсэн ?category=...
+  const [f, setF] = useState({ search: '', category: params.get('category') ?? '', sort: 'new', maxPrice: '' })
   const [page, setPage] = useState(1)
   const cats = useCategories()
   const { rows, count, loading, error } = useProducts({ ...f, page, pageSize: PAGE_SIZE })

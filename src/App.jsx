@@ -12,6 +12,11 @@ import Login from './pages/Login.jsx'
 import Profile from './pages/Profile.jsx'
 import AdminProducts from './pages/admin/AdminProducts.jsx'
 import AdminQuiz from './pages/admin/AdminQuiz.jsx'
+import AdminLayout from './components/admin/AdminLayout.jsx'
+import AdminDashboard from './pages/admin/AdminDashboard.jsx'
+import AdminOrders from './pages/admin/AdminOrders.jsx'
+import AdminUsers from './pages/admin/AdminUsers.jsx'
+import Orders from './pages/Orders.jsx'
 
 export default function App() {
   return (
@@ -30,9 +35,15 @@ export default function App() {
           <Route path="/my-sets" element={<ProtectedRoute><MySets /></ProtectedRoute>} />
           <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
           <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
-          <Route path="/admin" element={<ProtectedRoute admin><AdminProducts /></ProtectedRoute>} />
-          <Route path="/admin/quiz" element={<ProtectedRoute admin><AdminQuiz /></ProtectedRoute>} />
+          <Route path="/admin" element={<ProtectedRoute admin><AdminLayout /></ProtectedRoute>}>
+  <Route index element={<AdminDashboard />} />
+  <Route path="orders" element={<AdminOrders />} />
+  <Route path="products" element={<AdminProducts />} />
+  <Route path="quiz" element={<AdminQuiz />} />
+  <Route path="users" element={<AdminUsers />} />
+</Route>
           <Route path="*" element={<p className="py-20 text-center">Хуудас олдсонгүй</p>} />
+          <Route path="/orders" element={<ProtectedRoute><Orders /></ProtectedRoute>} />
         </Routes>
       </main>
       <Footer />

@@ -12,7 +12,7 @@ export default function Footer() {
         <div>
           <Link to="/" className="font-serif text-lg font-bold tracking-wide text-stone-900">Lumière</Link>
           <p className="mt-2 max-w-xs text-xs leading-relaxed text-stone-600">
-            Таны хэв маяг, сонирхолд тохирсон үнэт эдлэлийг тестээр санал болгодог онлайн дэлгүүр.
+            Таны хэв маяг, сонирхолд тохирсон үнэт эдлэлийг санал болгодог онлайн дэлгүүр.
           </p>
         </div>
 
@@ -20,7 +20,7 @@ export default function Footer() {
           <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-gold">Дэлгүүр</h3>
           <ul className="space-y-1 text-xs">
             <li><Link to="/products" className={link}>Бүтээгдэхүүн</Link></li>
-            <li><Link to="/quiz" className={link}>Тест</Link></li>
+            <li><Link to="/quiz" className={link}>Өөрийн хэв маяг</Link></li>
             <li><Link to="/builder" className={link}>Хослол бүтээх</Link></li>
           </ul>
         </div>
