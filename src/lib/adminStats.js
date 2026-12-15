@@ -8,8 +8,8 @@ export const RANGES = {
 }
 
 export const STATUS = {
-  pending: { label: 'Хүлээгдэж буй', color: '#e3cb9a', badge: 'bg-amber-50 text-amber-700' },
-  paid: { label: 'Төлөгдсөн', color: '#c9973f', badge: 'bg-green-50 text-green-700' },
+    pending: { label: 'Төлбөр хүлээгдэж байгаа', color: '#e3cb9a', badge: 'bg-amber-50 text-amber-700' },
+  processing: { label: 'Төлбөр баталгаажсан', userLabel: 'Захиалгыг бэлтгэж байна', color: '#d9b36a', badge: 'bg-orange-50 text-orange-700' },
   cancelled: { label: 'Цуцлагдсан', color: '#8a6d4b', badge: 'bg-stone-100 text-stone-600' },
 }
 export const statusInfo = (s) => STATUS[s] ?? { label: s, color: '#a8a29e', badge: 'bg-stone-100 text-stone-600' }
@@ -97,8 +97,8 @@ export function customerName(order, profileMap) {
 
 // Захиалгын нэгдсэн шат: төлбөр (status) + хүргэлт (delivery_status)
 export const STAGE = {
-  pending: { label: 'Төлбөр хүлээж буй', color: '#e3cb9a', badge: 'bg-amber-50 text-amber-700' },
-  processing: { label: 'Бэлтгэж буй', color: '#d9b36a', badge: 'bg-orange-50 text-orange-700' },
+  pending: { label: 'Төлбөр хүлээгдэж байгаа', color: '#e3cb9a', badge: 'bg-amber-50 text-amber-700' },
+  processing: { label: 'Төлбөр баталгаажсан', userLabel: 'Захиалгыг бэлтгэж байна', color: '#d9b36a', badge: 'bg-orange-50 text-orange-700' },
   shipping: { label: 'Хүргэлтэнд гарсан', color: '#c9973f', badge: 'bg-blue-50 text-blue-700' },
   delivered: { label: 'Хүргэгдсэн', color: '#8f6f2c', badge: 'bg-green-50 text-green-700' },
   cancelled: { label: 'Цуцлагдсан', color: '#a8a29e', badge: 'bg-stone-100 text-stone-600' },

@@ -4,11 +4,11 @@ import { supabase } from '../../lib/supabase'
 import { Icon } from './icons'
 
 const ITEMS = [
-  { to: '/admin', end: true, label: 'Dashboard', icon: 'dashboard' },
+  { to: '/admin', end: true, label: 'Ерөнхий', icon: 'dashboard' },
   { to: '/admin/orders', label: 'Захиалга', icon: 'orders', badge: true },
   { to: '/admin/products', label: 'Бүтээгдэхүүн', icon: 'products' },
   { to: '/admin/quiz', label: 'Асуулт', icon: 'quiz' },
-  { to: '/admin/users', label: 'Хэрэглэгчид', icon: 'users' },
+  { to: '/admin/users', label: 'Хэрэглэгч', icon: 'users' },
 ]
 
 export default function AdminLayout() {

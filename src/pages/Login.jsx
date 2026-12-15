@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../components/Toast'
+import { supabase } from '../lib/supabase'
 
 const TITLES = { login: 'Нэвтрэх', register: 'Бүртгүүлэх', reset: 'Нууц үг сэргээх', update: 'Шинэ нууц үг' }
 
@@ -26,11 +27,18 @@ export default function Login({ mode }) {
     if (mode === 'register') res = await signUp(f.email, f.password, { last_name: f.last_name.trim(), first_name: f.first_name.trim(), phone: f.phone.trim() })
     if (mode === 'reset') res = await resetPassword(f.email)
     if (mode === 'update') res = await updatePassword(f.password)
+    if (res.error) { setBusy(false); return toast(res.error.message, 'error') }
+
+    // Нэвтэрсэн хэрэглэгч админ бол шууд админы хэсэг рүү оруулна
+    let target = '/products'
+    if (mode === 'login' && res.data?.user) {
+      const { data: p } = await supabase.from('profiles').select('role').eq('id', res.data.user.id).single()
+      if (p?.role === 'admin') target = '/admin'
+    }
     setBusy(false)
-    if (res.error) return toast(res.error.message, 'error')
     if (mode === 'reset') return toast('Сэргээх линк имэйлээр илгээгдлээ')
     toast(mode === 'register' ? 'Амжилттай бүртгэгдлээ' : 'Амжилттай')
-    nav('/products')
+    nav(target)
   }
 
   return (
